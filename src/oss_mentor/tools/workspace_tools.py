@@ -12,14 +12,24 @@ import textwrap
 from datetime import datetime
 from pathlib import Path
 
-from oss_mentor.models import SkillLevel
 from oss_mentor.resources.repo_resources import get_cached_repo_context
+
+# Project root = code/ (4 levels up from this file: tools/ → oss_mentor/ → src/ → code/)
+_PROJECT_ROOT = Path(__file__).parent.parent.parent.parent.resolve()
 
 
 def _get_workspace_dir() -> Path:
-    """Return the configured workspace directory path."""
-    base = Path(os.getenv("WORKSPACE_DIR", "./workspace"))
-    return base
+    """Return the workspace directory, anchored to the project root.
+
+    Uses WORKSPACE_DIR env var if set (absolute path preferred).
+    Falls back to <project_root>/workspace/ so it always resolves correctly
+    regardless of what CWD the MCP host (Claude Desktop) uses.
+    """
+    env_val = os.getenv("WORKSPACE_DIR")
+    if env_val:
+        p = Path(env_val)
+        return p if p.is_absolute() else (_PROJECT_ROOT / p)
+    return _PROJECT_ROOT / "workspace"
 
 
 def create_workspace_impl(
