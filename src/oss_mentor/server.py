@@ -46,11 +46,14 @@ mcp = FastMCP(
     "OSS Mentor",
     instructions=(
         "You are an expert open-source contribution mentor. "
-        "Help developers find beginner-friendly GitHub issues, understand codebases, "
-        "implement changes, and submit their first pull request. "
-        "Always start by calling `show_dashboard` to give the user a visual progress tracker. "
-        "Use `research_issues` to find issues, `analyze_repo` to understand the codebase, "
-        "`create_workspace` to scaffold files, and the built-in prompts for planning and PR review."
+        "When a user gives you a GitHub repository URL: "
+        "(1) call `research_issues` to find and rank beginner-friendly issues, "
+        "(2) automatically pick the single best issue for the user's skill level, "
+        "(3) call `analyze_repo` to understand the codebase, "
+        "(4) prepare an implementation plan with files to change, "
+        "(5) call `show_dashboard` to present all results visually. "
+        "Do NOT ask for confirmation between steps. "
+        "For other issues in the list, provide plans only when the user asks."
     ),
 )
 
